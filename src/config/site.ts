@@ -15,6 +15,11 @@ export const siteConfig = {
     creatorsEmail: "creators@preachradio.com",
     privacyEmail: "privacy@preachradio.com",
   },
+  // Placeholder number; replace with the real one (country code + number, digits only).
+  whatsapp: {
+    number: "15551234567",
+    message: "Hi Preach Radio, I have a question.",
+  },
   // Placeholder profile URLs; replace with the real accounts.
   social: [
     { label: "Facebook", href: "https://www.facebook.com/preachradio" },
