@@ -1,3 +1,5 @@
+import { Facebook01Icon, InstagramIcon, Linkedin01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
@@ -30,6 +32,12 @@ const columns = [
   },
 ];
 
+const socialIcons = {
+  Facebook: Facebook01Icon,
+  Instagram: InstagramIcon,
+  LinkedIn: Linkedin01Icon,
+} as const;
+
 /** The current year, cached so pages stay fully prerendered (refreshes daily). */
 async function CurrentYear() {
   "use cache";
@@ -50,6 +58,21 @@ export function SiteFooter() {
           >
             {siteConfig.contact.supportEmail}
           </a>
+          <ul className="flex gap-3" aria-label="Social media">
+            {siteConfig.social.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  className="flex size-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+                >
+                  <HugeiconsIcon icon={socialIcons[item.label as keyof typeof socialIcons]} size={18} strokeWidth={1.8} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           {columns.map((col) => (

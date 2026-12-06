@@ -15,6 +15,12 @@ export const siteConfig = {
     creatorsEmail: "creators@preachradio.com",
     privacyEmail: "privacy@preachradio.com",
   },
+  // Placeholder profile URLs; replace with the real accounts.
+  social: [
+    { label: "Facebook", href: "https://www.facebook.com/preachradio" },
+    { label: "Instagram", href: "https://www.instagram.com/preachradio" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/preachradio" },
+  ] satisfies NavItem[],
   appLinks: {
     appStore: null as string | null,
     googlePlay: null as string | null,
